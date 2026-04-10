@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founderly — From idea to investor deck in 10 minutes</title>
+<meta name="description" content="Answer 12 questions. Get a clean, fundable pitch deck. No design skills needed. No PowerPoint. Just your idea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0f0f8;
+    --muted: rgba(240,240,248,0.45);
+    --accent: #7c5cfc;
+    --accent-light: #a78bfa;
+    --green: #22d3a0;
+    --amber: #f59e0b;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent);
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #6d4ef0 !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    text-align: center;
+  }
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(124,92,252,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(34,211,160,0.1);
+    border: 1px solid rgba(34,211,160,0.2);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 2.5rem;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  .hero-h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    max-width: 900px;
+  }
+  .hero-h1 .grad {
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 0 30px rgba(124,92,252,0.3);
+  }
+  .btn-accent:hover { background: #6d4ef0; transform: translateY(-1px); box-shadow: 0 0 40px rgba(124,92,252,0.4); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text); }
+  .hero-note { margin-top: 1.25rem; font-size: 0.78rem; color: var(--muted); }
+
+  /* DEMO */
+  .demo-section {
+    padding: 2rem 2rem 6rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .demo-window {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .demo-bar {
+    background: var(--surface2);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+  .demo-url {
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    padding: 3px 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-left: 0.75rem;
+  }
+  .demo-content {
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .demo-form h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .form-field { margin-bottom: 1rem; }
+  .form-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; display: block; }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 0.6rem 0.85rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .form-input.filled { border-color: rgba(124,92,252,0.4); background: rgba(124,92,252,0.05); }
+  .demo-preview h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .slide-preview {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    color: #111;
+    margin-bottom: 0.75rem;
+    font-size: 0.78rem;
+  }
+  .slide-preview .slide-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.5rem; color: #7c5cfc; }
+  .slide-preview .slide-body { color: #555; line-height: 1.5; }
+  .slide-mini {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .slide-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+  .slide-chip.active { border-color: rgba(124,92,252,0.4); color: var(--accent-light); }
+
+  /* STEPS */
+  .steps-section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4rem;
+    max-width: 500px;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+  .step-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .step-card:hover { border-color: var(--border2); }
+  .step-num-big {
+    font-family: 'Space Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(124,92,252,0.1);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .step-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .step-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* PRICING */
+  .pricing-section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    margin-top: 3rem;
+    text-align: left;
+  }
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-radius: 0;
+    transition: border-color 0.3s;
+  }
+  .pricing-card.featured {
+    border-color: rgba(124,92,252,0.4);
+    background: rgba(124,92,252,0.05);
+  }
+  .plan-name { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .plan-price { font-size: 2.8rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+  .plan-period { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+  .plan-features li { font-size: 0.88rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+  .plan-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .plan-features li.no::before { content: '×'; color: rgba(255,255,255,0.15); }
+  .plan-features li.no { opacity: 0.4; }
+  .btn-plan {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-plan-free { border: 1px solid var(--border2); color: var(--muted); }
+  .btn-plan-free:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+  .btn-plan-pro { background: var(--accent); color: white; }
+  .btn-plan-pro:hover { background: #6d4ef0; }
+
+  /* LOGOS */
+  .logos-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .logos-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+  .logos-row { display: flex; justify-content: center; gap: 3rem; align-items: center; flex-wrap: wrap; }
+  .logo-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links li:not(:last-child) { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .demo-content, .steps-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .demo-section, .steps-section, .pricing-section { padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Found<span>erly</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#examples">Examples</a></li>
+    <li><a href="#" class="nav-cta">Build free deck →</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    2,400+ decks generated this month
+  </div>
+  <h1 class="hero-h1">From idea to<br><span class="grad">investor deck</span><br>in 10 minutes.</h1>
+  <p class="hero-sub">Answer 12 questions. Get a clean, fundable pitch deck. No design skills needed. No PowerPoint. Just your idea.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn-accent">Build my deck — free →</a>
+    <a href="#examples" class="btn-ghost">See example decks</a>
+  </div>
+  <p class="hero-note">No credit card. No signup required for the first deck.</p>
+</section>
+
+<section class="demo-section">
+  <div class="demo-window fade-in">
+    <div class="demo-bar">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+      <div class="demo-url">founderly.vercel.app/create</div>
+    </div>
+    <div class="demo-content">
+      <div class="demo-form">
+        <h3>// your answers</h3>
+        <div class="form-field">
+          <label class="form-label">What does your product do?</label>
+          <input class="form-input filled" type="text" value="We turn Notion pages into real websites">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Who is your target customer?</label>
+          <input class="form-input filled" type="text" value="Indie hackers and small teams">
+        </div>
+        <div class="form-field">
+          <label class="form-label">What's your unfair advantage?</label>
+          <input class="form-input" type="text" placeholder="Type here...">
+        </div>
+      </div>
+      <div class="demo-preview">
+        <h3>// generating slides</h3>
+        <div class="slide-preview">
+          <div class="slide-title">The Problem</div>
+          <div class="slide-body">Building a website takes days. Indie hackers need to ship fast and learn from real users — not spend weeks in Webflow.</div>
+        </div>
+        <div class="slide-mini">
+          <div class="slide-chip active">Problem</div>
+          <div class="slide-chip active">Solution</div>
+          <div class="slide-chip">Market</div>
+          <div class="slide-chip">Traction</div>
+          <div class="slide-chip">Team</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-section" id="how">
+  <div class="section-tag">// how it works</div>
+  <h2 class="section-h2">Three steps. One deck. Done.</h2>
+  <div class="steps-grid">
+    <div class="step-card fade-in">
+      <div class="step-num-big">01</div>
+      <h3>Answer 12 questions</h3>
+      <p>We ask the same questions a good investor would. No fluff, no boilerplate. Your words go in, your story comes out.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num-big">02</div>
+      <h3>We structure the narrative</h3>
+      <p>Founderly applies proven pitch frameworks (YC, a16z, First Round) to arrange your answers into a coherent story.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num-big">03</div>
+      <h3>Download your PDF</h3>
+      <p>A clean, designed PDF — ready to send to investors. No PowerPoint, no Figma, no designer needed.</p>
+    </div>
+  </div>
+</section>
+
+<div class="logos-section">
+  <div class="logos-label">Used by founders from</div>
+  <div class="logos-row">
+    <div class="logo-item">Y Combinator alumni</div>
+    <div class="logo-item">Indie Hackers</div>
+    <div class="logo-item">Product Hunt makers</div>
+    <div class="logo-item">Techstars</div>
+    <div class="logo-item">500 Startups</div>
+  </div>
+</div>
+
+<section class="pricing-section" id="pricing">
+  <div class="section-tag">// pricing</div>
+  <h2 class="section-h2" style="max-width:100%;">Simple. No surprises.</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">€0</div>
+      <div class="plan-period">forever</div>
+      <ul class="plan-features">
+        <li>1 deck per month</li>
+        <li>10 slide templates</li>
+        <li>PDF export</li>
+        <li class="no">Custom branding</li>
+        <li class="no">Investor CRM</li>
+        <li class="no">Unlimited revisions</li>
+      </ul>
+      <a href="#" class="btn-plan btn-plan-free">Start free</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">€19</div>
+      <div class="plan-period">per month · cancel anytime</div>
+      <ul class="plan-features">
+        <li>Unlimited decks</li>
+        <li>30+ slide templates</li>
+        <li>PDF + PPT export</li>
+        <li>Custom branding & colors</li>
+        <li>Investor CRM (track opens)</li>
+        <li>Unlimited revisions</li>
+      </ul>
+      <a href="#" class="btn-plan btn-plan-pro">Start Pro — 7 days free</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Founderly</span>
+  <span>Built by founders, for founders · hello@founderly.app</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
